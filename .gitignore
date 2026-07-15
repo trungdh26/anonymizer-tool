@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/
+output/*.txt
+output/*.json
+data/*.txt
+!data/keywords.txt
