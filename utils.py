@@ -52,7 +52,7 @@ def save_keywords(file_path, keywords):
     return write_file(file_path, content)
 
 #add_keywords:
-def add_keywords(file_path, keywords,new_keyword):
+def add_keyword(file_path, keywords,new_keyword):
     if new_keyword not in keywords:
         keywords.append(new_keyword)
         print("Success!\n")
@@ -60,7 +60,7 @@ def add_keywords(file_path, keywords,new_keyword):
     print("Faild")
     return False
 #remove_keyword:
-def remove_keywords(file_path, keywords, old_keyword):
+def remove_keyword(file_path, keywords, old_keyword):
     if old_keyword in keywords:
         keywords.remove(old_keyword)
         print("Success!\n")
