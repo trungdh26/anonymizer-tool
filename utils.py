@@ -1,5 +1,3 @@
-from operator import truediv
-
 file_path= "data/input.txt"
 kw_file_path = "data/keywords.txt"
 #read file
@@ -38,8 +36,8 @@ def load_keywords():
     if content:
         lines=content.strip().split("\n")
         for kw in lines:
-            if kw:
-                list_keywords.append(kw)
+            if kw.strip():
+                list_keywords.append(kw.strip())
     print("Success!\n")
     return list_keywords
 
@@ -57,7 +55,7 @@ def add_keyword(file_path, keywords,new_keyword):
         keywords.append(new_keyword)
         print("Success!\n")
         return save_keywords(file_path, keywords)
-    print("Faild")
+    print("Failed")
     return False
 #remove_keyword:
 def remove_keyword(file_path, keywords, old_keyword):

@@ -38,6 +38,10 @@ def show_menu():
 def mask_from_file():
     print("\n Reading...")
 
+    if not os.path.exists("data/input.txt"):
+        print("File data/input.txt not found!")
+        print("Please create the file or use option 2 to enter text.")
+        return
     content = read_file("data/input.txt")
     if not content:
         print("File not found")
@@ -111,49 +115,51 @@ def unmask_data_main():
 
 
 def manage_keywords():
-    file_path = "data/keywords.txt"
-    print("\nManage keywords")
-    print("=" * 60)
+    while True:
+        file_path = "data/keywords.txt"
+        print("\nManage keywords")
+        print("=" * 60)
 
-    keywords = load_keywords()
-    print("="*60)
-    print("List of keywords:")
-    if keywords:
-        for i, kw in enumerate(keywords, 1):
-            print(f"   {i}. {kw}")
-    else:
-        print("No keywords")
+        keywords = load_keywords()
+        print("="*60)
+        print("List of keywords:")
+        if keywords:
+            for i, kw in enumerate(keywords, 1):
+                print(f"   {i}. {kw}")
+        else:
+            print("No keywords")
 
-    print("=" * 60)
-    print("Options:")
-    print("    1. Add keywords")
-    print("    2. Delete keywords")
-    print("    3. Exit")
-
-
-    choice = input("Enter your choice (1-3): ")
-
-    if choice == "1":
-        new_kw = input("Enter new keywords: ").strip()
-        if new_kw:
-            if add_keyword(file_path, keywords, new_kw):
-                print(f"Added: '{new_kw}'")
-            else:
-                print(f"'{new_kw}' has existed")
-
-    elif choice == "2":
-        old_kw = input("Enter delete keywords: ").strip()
-        if old_kw:
-            if remove_keyword(file_path, keywords, old_kw):
-                print(f"Deleted: '{old_kw}'")
-            else:
-                print(f"'{old_kw}' not found!")
-
-    elif choice == "3":
-        return
-
-    else:
-        print("Your choice is not valid! Please enter 1-3!")
+        print("=" * 60)
+        print("Options:")
+        print("    1. Add keywords")
+        print("    2. Delete keywords")
+        print("    3. Exit")
 
 
-show_menu()
+        choice = input("Enter your choice (1-3): ")
+
+        if choice == "1":
+            new_kw = input("Enter new keywords: ").strip()
+            if new_kw:
+                if add_keyword(file_path, keywords, new_kw):
+                    print(f"Added: '{new_kw}'")
+                else:
+                    print(f"'{new_kw}' has existed")
+
+        elif choice == "2":
+            old_kw = input("Enter delete keywords: ").strip()
+            if old_kw:
+                if remove_keyword(file_path, keywords, old_kw):
+                    print(f"Deleted: '{old_kw}'")
+                else:
+                    print(f"'{old_kw}' not found!")
+
+        elif choice == "3":
+            return
+
+        else:
+            print("Your choice is not valid! Please enter 1-3!")
+
+
+if __name__ == "__main__":
+    show_menu()
